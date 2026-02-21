@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SavarnaTech | Affordable Digital Solutions Worldwide</title>
+<meta name="description" content="SavarnaTech — Affordable website & backend development for businesses worldwide. Founded by Shashank Pandey.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Clash+Display:wght@400;500;600;700&family=Bricolage+Grotesque:wght@300;400;500;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:#0a0014;overflow-x:hidden;color:#fff}
+
+:root{
+  --violet:    #7c3aed;
+  --violet-l:  #a855f7;
+  --pink:      #ec4899;
+  --pink-l:    #f472b6;
+  --orange:    #f97316;
+  --yellow:    #fbbf24;
+  --cyan:      #06b6d4;
+  --green:     #10b981;
+  --wa:        #25D366;
+  --bg:        #0a0014;
+  --bg2:       #0f0020;
+  --card:      rgba(255,255,255,0.04);
+  --border:    rgba(255,255,255,0.08);
+  --text:      rgba(255,255,255,0.85);
+  --muted:     rgba(255,255,255,0.45);
+}
+
+/* ── TYPOGRAPHY ── */
+.display{font-family:'Bricolage Grotesque',sans-serif}
+.head{font-family:'DM Sans',sans-serif}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:#0a0014}
+::-webkit-scrollbar-thumb{background:var(--violet);border-radius:2px}
+
+/* ══════════════════════
+   NAV
+══════════════════════ */
+#nav{
+  position:fixed;top:0;left:0;right:0;z-index:999;
+  padding:0 5%;
+  background:rgba(10,0,20,0.75);
+  backdrop-filter:blur(20px);
+  border-bottom:1px solid rgba(124,58,237,0.15);
+  transition:all .3s;
+}
+.nav-inner{
+  max-width:1180px;margin:0 auto;
+  display:flex;align-items:center;height:70px;gap:20px;
+}
+.logo{
+  display:flex;align-items:center;gap:10px;
+  font-family:'Bricolage Grotesque',sans-serif;
+  font-size:1.3rem;font-weight:700;color:#fff;text-decoration:none;
+}
+.logo-mark{
+  width:38px;height:38px;border-radius:10px;
+  background:linear-gradient(135deg,var(--violet),var(--pink));
+  display:flex;align-items:center;justify-content:center;
+  font-size:1rem;font-weight:900;color:#fff;
+  box-shadow:0 0 20px rgba(236,72,153,0.4);
+}
+.logo em{background:linear-gradient(90deg,var(--violet-l),var(--pink-l));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;font-style:normal}
+
+.nav-links{display:flex;gap:30px;margin-left:auto;list-style:none}
+.nav-links a{font-size:.87rem;font-weight:500;color:var(--muted);text-decoration:none;transition:.2s}
+.nav-links a:hover{color:#fff}
+
+.nav-btn{
+  margin-left:16px;
+  display:inline-flex;align-items:center;gap:8px;
+  background:linear-gradient(135deg,var(--violet),var(--pink));
+  color:#fff;padding:10px 20px;border-radius:50px;
+  font-weight:700;font-size:.85rem;text-decoration:none;
+  box-shadow:0 4px 20px rgba(236,72,153,0.4);
+  transition:all .25s;
+}
+.nav-btn:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(236,72,153,0.55)}
+
+.burger{display:none;background:none;border:none;cursor:pointer;padding:4px;margin-left:auto;flex-direction:column;gap:5px}
+.burger span{display:block;width:22px;height:2px;background:#fff;border-radius:2px;transition:.3s}
+
+.mob-menu{
+  display:none;position:fixed;inset:0;z-index:998;
+  background:rgba(10,0,20,0.98);backdrop-filter:blur(20px);
+  flex-direction:column;align-items:center;justify-content:center;gap:30px;
+}
+.mob-menu.open{display:flex}
+.mob-menu a{font-size:1.5rem;font-weight:700;color:#fff;text-decoration:none}
+.mob-close{position:absolute;top:22px;right:24px;background:none;border:none;color:#fff;font-size:1.8rem;cursor:pointer}
+
+/* ══════════════════════
+   HERO
+══════════════════════ */
+#hero{
+  min-height:100vh;
+  display:flex;align-items:center;
+  padding:120px 5% 80px;
+  position:relative;overflow:hidden;
+  background:var(--bg);
+}
+
+/* Mesh gradient background */
+.hero-mesh{
+  position:absolute;inset:0;pointer-events:none;
+  background:
+    radial-gradient(ellipse 60% 50% at 80% 20%, rgba(124,58,237,0.35) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 40% at 20% 80%, rgba(236,72,153,0.25) 0%, transparent 60%),
+    radial-gradient(ellipse 40% 40% at 60% 60%, rgba(249,115,22,0.12) 0%, transparent 50%),
+    radial-gradient(ellipse 30% 30% at 10% 30%, rgba(6,182,212,0.1) 0%, transparent 50%);
+}
+
+/* Animated rings */
+.ring{
+  position:absolute;border-radius:50%;border:1px solid;
+  animation:ringPulse 4s ease-in-out infinite;
+  pointer-events:none;
+}
+.ring-1{width:600px;height:600px;right:-150px;top:-150px;border-color:rgba(124,58,237,0.12);animation-delay:0s}
+.ring-2{width:400px;height:400px;right:-50px;top:-50px;border-color:rgba(236,72,153,0.1);animation-delay:.8s}
+.ring-3{width:200px;height:200px;right:50px;top:50px;border-color:rgba(249,115,22,0.08);animation-delay:1.6s}
+
+@keyframes ringPulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.05);opacity:.6}}
+
+/* Floating orbs */
+.orb{position:absolute;border-radius:50%;filter:blur(60px);pointer-events:none;animation:orbDrift 8s ease-in-out infinite}
+.orb-1{width:300px;height:300px;background:rgba(124,58,237,.2);top:10%;left:5%;animation-delay:0s}
+.orb-2{width:200px;height:200px;background:rgba(236,72,153,.18);bottom:20%;right:10%;animation-delay:3s}
+.orb-3{width:150px;height:150px;background:rgba(249,115,22,.12);top:50%;left:40%;animation-delay:6s}
+@keyframes orbDrift{0%,100%{transform:translate(0,0)}50%{transform:translate(20px,-30px)}}
+
+.hero-inner{
+  position:relative;z-index:2;
+  max-width:1180px;margin:0 auto;width:100%;
+  display:grid;grid-template-columns:1.1fr 1fr;gap:60px;align-items:center;
+}
+
+/* Eyebrow */
+.eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:.75rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
+  padding:7px 16px 7px 10px;border-radius:50px;
+  background:rgba(124,58,237,0.15);
+  border:1px solid rgba(124,58,237,0.35);
+  color:var(--violet-l);margin-bottom:24px;
+  animation:fadeUp .7s both;
+}
+.eyebrow .live-dot{width:7px;height:7px;border-radius:50%;background:var(--pink-l);animation:dotBlink 1.5s infinite}
+@keyframes dotBlink{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(1.4)}}
+
+.hero-h1{
+  font-family:'Bricolage Grotesque',sans-serif;
+  font-size:clamp(2.4rem,4.8vw,3.8rem);
+  font-weight:800;line-height:1.05;
+  letter-spacing:-.03em;margin-bottom:22px;
+  animation:fadeUp .7s .1s both;
+}
+.grad-text{
+  background:linear-gradient(90deg,var(--violet-l),var(--pink-l),var(--orange));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  background-size:200%;animation:shimmer 3s linear infinite;
+}
+@keyframes shimmer{0%{background-position:0%}100%{background-position:200%}}
+
+.hero-sub{
+  font-size:1.05rem;color:var(--muted);line-height:1.78;max-width:480px;
+  margin-bottom:36px;animation:fadeUp .7s .2s both;
+}
+
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap;animation:fadeUp .7s .3s both;margin-bottom:44px}
+
+.btn-glow{
+  display:inline-flex;align-items:center;gap:9px;
+  padding:15px 28px;border-radius:50px;
+  font-weight:700;font-size:.93rem;text-decoration:none;
+  transition:all .25s;
+}
+.btn-wa-hero{
+  background:var(--wa);color:#fff;
+  box-shadow:0 4px 20px rgba(37,211,102,.4);
+}
+.btn-wa-hero:hover{transform:translateY(-3px);box-shadow:0 10px 36px rgba(37,211,102,.55)}
+.btn-call{
+  background:rgba(255,255,255,.08);
+  border:1.5px solid rgba(255,255,255,.2);
+  color:#fff;
+}
+.btn-call:hover{background:rgba(255,255,255,.15);transform:translateY(-3px)}
+
+/* trust strip */
+.trust-strip{
+  display:flex;gap:24px;flex-wrap:wrap;
+  animation:fadeUp .7s .4s both;
+}
+.trust-item{
+  display:flex;align-items:center;gap:7px;
+  font-size:.8rem;color:var(--muted);font-weight:500;
+}
+.trust-item b{color:#fff}
+
+/* Hero Right — glowing service cards */
+.hero-right{
+  display:flex;flex-direction:column;gap:12px;
+  animation:fadeUp .8s .5s both;
+}
+.hvc{
+  display:flex;align-items:center;gap:14px;
+  padding:16px 18px;border-radius:16px;
+  background:rgba(255,255,255,.04);
+  border:1px solid rgba(255,255,255,.07);
+  backdrop-filter:blur(10px);
+  transition:all .3s;cursor:default;
+}
+.hvc:hover{transform:translateX(-8px);border-color:rgba(124,58,237,.4);background:rgba(124,58,237,.08)}
+.hvc-icon{
+  width:44px;height:44px;border-radius:12px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.2rem;flex-shrink:0;
+}
+.ic-v{background:linear-gradient(135deg,rgba(124,58,237,.3),rgba(168,85,247,.2))}
+.ic-p{background:linear-gradient(135deg,rgba(236,72,153,.3),rgba(244,114,182,.2))}
+.ic-o{background:linear-gradient(135deg,rgba(249,115,22,.3),rgba(251,191,36,.2))}
+.ic-c{background:linear-gradient(135deg,rgba(6,182,212,.3),rgba(16,185,129,.2))}
+.hvc-title{font-size:.88rem;font-weight:700;color:#fff}
+.hvc-sub{font-size:.72rem;color:var(--muted);margin-top:2px;font-family:monospace}
+.hvc-price{
+  margin-left:auto;flex-shrink:0;
+  font-size:.68rem;font-weight:700;
+  padding:4px 10px;border-radius:50px;
+}
+.pr-v{background:rgba(124,58,237,.2);color:var(--violet-l)}
+.pr-p{background:rgba(236,72,153,.2);color:var(--pink-l)}
+.pr-o{background:rgba(249,115,22,.2);color:#fb923c}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+
+/* ══════════════════════
+   MARQUEE
+══════════════════════ */
+.marquee-wrap{
+  overflow:hidden;padding:16px 0;
+  background:linear-gradient(90deg,var(--violet),var(--pink),var(--orange),var(--pink),var(--violet));
+  background-size:300%;animation:marqueeGrad 6s linear infinite;
+  position:relative;
+}
+@keyframes marqueeGrad{0%{background-position:0%}100%{background-position:300%}}
+.marquee-track{display:flex;gap:40px;animation:slide 20s linear infinite;width:max-content}
+.marquee-item{font-size:.82rem;font-weight:700;color:#fff;white-space:nowrap;opacity:.9}
+.marquee-dot{color:rgba(255,255,255,.4)}
+@keyframes slide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ══════════════════════
+   ABOUT
+══════════════════════ */
+#about{
+  padding:96px 5%;
+  background:linear-gradient(180deg,var(--bg2) 0%,#0a0014 100%);
+  position:relative;
+}
+#about::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse 60% 50% at 20% 50%,rgba(124,58,237,.1) 0%,transparent 60%);
+  pointer-events:none;
+}
+.about-inner{
+  max-width:1180px;margin:0 auto;
+  display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;
+}
+.chip{
+  display:inline-block;
+  font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+  padding:6px 16px;border-radius:50px;margin-bottom:16px;
+}
+.chip-v{background:rgba(124,58,237,.15);color:var(--violet-l);border:1px solid rgba(124,58,237,.25)}
+.chip-p{background:rgba(236,72,153,.15);color:var(--pink-l);border:1px solid rgba(236,72,153,.25)}
+.chip-o{background:rgba(249,115,22,.15);color:#fb923c;border:1px solid rgba(249,115,22,.25)}
+.chip-c{background:rgba(6,182,212,.15);color:#22d3ee;border:1px solid rgba(6,182,212,.25)}
+.chip-g{background:rgba(16,185,129,.15);color:#34d399;border:1px solid rgba(16,185,129,.25)}
+
+.sec-title{
+  font-family:'Bricolage Grotesque',sans-serif;
+  font-size:clamp(1.9rem,3.5vw,2.8rem);
+  font-weight:800;line-height:1.15;
+  letter-spacing:-.025em;margin-bottom:16px;
+}
+.sec-sub{font-size:1rem;color:var(--muted);line-height:1.78;margin-bottom:20px}
+
+/* Founder card */
+.founder-card{
+  display:flex;align-items:center;gap:14px;
+  padding:18px 20px;margin-top:24px;
+  border-radius:16px;
+  background:rgba(124,58,237,.08);
+  border:1px solid rgba(124,58,237,.2);
+}
+.f-av{
+  width:52px;height:52px;border-radius:50%;
+  background:linear-gradient(135deg,var(--violet),var(--pink));
+  display:flex;align-items:center;justify-content:center;
+  font-weight:900;font-size:1.1rem;color:#fff;flex-shrink:0;
+  box-shadow:0 0 20px rgba(124,58,237,.4);
+}
+.f-name{font-weight:700;font-size:.95rem}
+.f-role{font-size:.75rem;color:var(--muted);margin-top:2px}
+
+/* Skill pills */
+.skills-wrap{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.sk{
+  padding:16px 18px;border-radius:14px;
+  background:rgba(255,255,255,.03);
+  border:1px solid rgba(255,255,255,.07);
+  display:flex;align-items:center;gap:12px;
+  font-weight:600;font-size:.88rem;
+  transition:all .28s;
+}
+.sk:hover{transform:translateY(-4px);border-color:rgba(124,58,237,.4);box-shadow:0 8px 30px rgba(124,58,237,.15)}
+.sk span{font-size:1.3rem}
+
+/* Stats */
+.stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.stat-box{
+  padding:20px 14px;text-align:center;border-radius:14px;
+  background:rgba(255,255,255,.03);
+  border:1px solid rgba(255,255,255,.07);
+}
+.stat-box .sn{
+  font-family:'Bricolage Grotesque',sans-serif;
+  font-size:1.9rem;font-weight:800;display:block;line-height:1;
+  background:linear-gradient(135deg,var(--violet-l),var(--pink-l));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.stat-box .sl{font-size:.7rem;color:var(--muted);font-weight:600;letter-spacing:.05em;text-transform:uppercase;margin-top:6px;display:block}
+
+/* ══════════════════════
+   SERVICES
+══════════════════════ */
+#services{
+  padding:96px 5%;
+  background:var(--bg);
+  position:relative;overflow:hidden;
+}
+#services::before{
+  content:'';position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 40% 40% at 80% 20%,rgba(236,72,153,.1) 0%,transparent 60%),
+    radial-gradient(ellipse 30% 40% at 20% 80%,rgba(6,182,212,.07) 0%,transparent 60%);
+  pointer-events:none;
+}
+.sec-center{text-align:center;max-width:600px;margin:0 auto 52px}
+.sec-center .sec-sub{margin:12px auto 0}
+
+.svc-grid{
+  max-width:1180px;margin:0 auto;
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(265px,1fr));gap:18px;
+}
+.svc-card{
+  border-radius:20px;padding:30px 24px;
+  display:flex;flex-direction:column;
+  border:1px solid rgba(255,255,255,.07);
+  background:rgba(255,255,255,.03);
+  position:relative;overflow:hidden;
+  transition:all .3s;
+}
+.svc-card::before{
+  content:'';position:absolute;
+  top:0;left:0;right:0;height:2px;
+  transition:opacity .3s;
+}
+.svc-1::before{background:linear-gradient(90deg,var(--violet),var(--pink))}
+.svc-2::before{background:linear-gradient(90deg,var(--cyan),var(--violet))}
+.svc-3::before{background:linear-gradient(90deg,var(--orange),var(--yellow))}
+.svc-4::before{background:linear-gradient(90deg,var(--green),var(--cyan))}
+
+.svc-card:hover{
+  transform:translateY(-8px);
+  border-color:rgba(124,58,237,.25);
+  box-shadow:0 20px 60px rgba(0,0,0,.4);
+}
+.svc-1:hover{box-shadow:0 20px 60px rgba(124,58,237,.15)}
+.svc-2:hover{box-shadow:0 20px 60px rgba(6,182,212,.1)}
+.svc-3:hover{box-shadow:0 20px 60px rgba(249,115,22,.1)}
+.svc-4:hover{box-shadow:0 20px 60px rgba(16,185,129,.1)}
+
+/* glow bg inside card */
+.svc-card::after{
+  content:'';position:absolute;
+  width:120px;height:120px;border-radius:50%;
+  filter:blur(40px);opacity:.15;
+  top:20px;right:20px;pointer-events:none;
+  transition:.3s;
+}
+.svc-1::after{background:var(--violet)}
+.svc-2::after{background:var(--cyan)}
+.svc-3::after{background:var(--orange)}
+.svc-4::after{background:var(--green)}
+.svc-card:hover::after{opacity:.3}
+
+.svc-price{
+  font-size:.72rem;font-weight:700;letter-spacing:.06em;
+  text-transform:uppercase;margin-bottom:18px;width:fit-content;
+  padding:5px 14px;border-radius:50px;position:relative;z-index:1;
+}
+.sp-v{background:rgba(124,58,237,.2);color:var(--violet-l)}
+.sp-p{background:rgba(249,115,22,.2);color:#fb923c}
+.sp-c{background:rgba(6,182,212,.2);color:#22d3ee}
+.sp-g{background:rgba(16,185,129,.2);color:#34d399}
+
+.svc-icon{
+  width:54px;height:54px;border-radius:16px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.5rem;margin-bottom:18px;position:relative;z-index:1;
+}
+.si-v{background:rgba(124,58,237,.2)}
+.si-c{background:rgba(6,182,212,.2)}
+.si-o{background:rgba(249,115,22,.2)}
+.si-g{background:rgba(16,185,129,.2)}
+
+.svc-title{
+  font-family:'Bricolage Grotesque',sans-serif;
+  font-size:1.1rem;font-weight:700;margin-bottom:14px;
+  position:relative;z-index:1;line-height:1.3;
+}
+.svc-list{
+  flex:1;display:flex;flex-direction:column;gap:9px;
+  margin-bottom:24px;position:relative;z-index:1;
+}
+.svc-list li{
+  font-size:.84rem;color:var(--muted);
+  display:flex;align-items:flex-start;gap:9px;line-height:1.5;
+}
+.svc-list li::before{content:'✓';font-weight:700;flex-shrink:0;margin-top:1px}
+.svc-1 .svc-list li::before{color:var(--violet-l)}
+.svc-2 .svc-list li::before{color:#22d3ee}
+.svc-3 .svc-list li::before{color:#fb923c}
+.svc-4 .svc-list li::before{color:#34d399}
+
+.svc-btn{
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  padding:13px;border-radius:12px;font-weight:700;font-size:.85rem;
+  text-decoration:none;transition:all .25s;position:relative;z-index:1;
+  border:1.5px solid;
+}
+.svc-1 .svc-btn{border-color:rgba(124,58,237,.4);color:var(--violet-l)}
+.svc-1 .svc-btn:hover{background:var(--violet);color:#fff;border-color:var(--violet);box-shadow:0 6px 24px rgba(124,58,237,.4)}
+.svc-2 .svc-btn{border-color:rgba(6,182,212,.4);color:#22d3ee}
+.svc-2 .svc-btn:hover{background:var(--cyan);color:#fff;border-color:var(--cyan);box-shadow:0 6px 24px rgba(6,182,212,.4)}
+.svc-3 .svc-btn{border-color:rgba(249,115,22,.4);color:#fb923c}
+.svc-3 .svc-btn:hover{background:var(--orange);color:#fff;border-color:var(--orange);box-shadow:0 6px 24px rgba(249,115,22,.4)}
+.svc-4 .svc-btn{border-color:rgba(16,185,129,.4);color:#34d399}
+.svc-4 .svc-btn:hover{background:var(--green);color:#fff;border-color:var(--green);box-shadow:0 6px 24px rgba(16,185,129,.4)}
+
+/* ══════════════════════
+   WHY US
+══════════════════════ */
+#why{
+  padding:96px 5%;
+  background:linear-gradient(180deg,var(--bg2) 0%,#0d0020 100%);
+  position:relative;overflow:hidden;
+}
+#why::before{
+  content:'';position:absolute;inset:0;
+  background-image:radial-gradient(circle,rgba(255,255,255,.025) 1px,transparent 1px);
+  background-size:32px 32px;pointer-events:none;
+}
+.why-grid{
+  max-width:1180px;margin:52px auto 0;
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;
+}
+.why-card{
+  padding:28px 20px;border-radius:18px;
+  background:rgba(255,255,255,.03);
+  border:1px solid rgba(255,255,255,.06);
+  transition:all .3s;text-align:center;
+}
+.why-card:hover{transform:translateY(-6px)}
+.wc-1:hover{border-color:rgba(124,58,237,.4);box-shadow:0 12px 40px rgba(124,58,237,.12);background:rgba(124,58,237,.07)}
+.wc-2:hover{border-color:rgba(236,72,153,.4);box-shadow:0 12px 40px rgba(236,72,153,.1);background:rgba(236,72,153,.05)}
+.wc-3:hover{border-color:rgba(249,115,22,.4);box-shadow:0 12px 40px rgba(249,115,22,.08);background:rgba(249,115,22,.05)}
+.wc-4:hover{border-color:rgba(6,182,212,.4);box-shadow:0 12px 40px rgba(6,182,212,.08);background:rgba(6,182,212,.05)}
+.wc-5:hover{border-color:rgba(16,185,129,.4);box-shadow:0 12px 40px rgba(16,185,129,.08);background:rgba(16,185,129,.05)}
+.wc-6:hover{border-color:rgba(251,191,36,.4);box-shadow:0 12px 40px rgba(251,191,36,.08);background:rgba(251,191,36,.05)}
+
+.why-icon{font-size:2rem;margin-bottom:14px;display:block}
+.why-title{font-weight:700;font-size:.95rem;margin-bottom:8px}
+.why-desc{font-size:.81rem;color:var(--muted);line-height:1.65}
+
+/* ══════════════════════
+   PORTFOLIO
+══════════════════════ */
+#portfolio{padding:96px 5%;background:var(--bg)}
+.port-grid{
+  max-width:1180px;margin:52px auto 0;
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;
+}
+.port-card{
+  border-radius:20px;overflow:hidden;
+  border:1px solid rgba(255,255,255,.07);
+  transition:all .3s;
+}
+.port-card:hover{transform:translateY(-7px);border-color:rgba(124,58,237,.3);box-shadow:0 20px 60px rgba(0,0,0,.5)}
+
+.port-thumb{
+  height:190px;display:flex;align-items:center;justify-content:center;
+  font-size:3.5rem;position:relative;overflow:hidden;
+}
+.pt-1{background:linear-gradient(135deg,#1a0050,#7c3aed,#ec4899)}
+.pt-2{background:linear-gradient(135deg,#001a3a,#0ea5e9,#06b6d4)}
+.pt-3{background:linear-gradient(135deg,#1a0a00,#ea580c,#fbbf24)}
+
+.port-thumb::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(circle at center,rgba(255,255,255,.08) 0%,transparent 70%);
+}
+.port-badge{
+  position:absolute;top:12px;right:12px;
+  font-size:.63rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+  background:rgba(0,0,0,.35);color:#fff;backdrop-filter:blur(8px);
+  padding:4px 12px;border-radius:50px;
+}
+.port-body{padding:20px 22px;background:rgba(255,255,255,.03);border-top:1px solid rgba(255,255,255,.06)}
+.port-name{font-weight:700;font-size:.96rem;margin-bottom:6px}
+.port-desc{font-size:.81rem;color:var(--muted);line-height:1.55}
+.port-tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.port-tag{font-size:.67rem;font-weight:600;padding:3px 10px;border-radius:50px}
+.ptg-v{background:rgba(124,58,237,.15);color:var(--violet-l)}
+.ptg-c{background:rgba(6,182,212,.15);color:#22d3ee}
+.ptg-o{background:rgba(249,115,22,.15);color:#fb923c}
+
+/* ══════════════════════
+   CONTACT
+══════════════════════ */
+#contact{
+  padding:96px 5%;
+  background:linear-gradient(135deg,#0f002a 0%,#0a0014 50%,#001a0f 100%);
+  position:relative;overflow:hidden;
+}
+#contact::before{
+  content:'';position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 50% 60% at 10% 50%,rgba(124,58,237,.15) 0%,transparent 60%),
+    radial-gradient(ellipse 40% 50% at 90% 50%,rgba(16,185,129,.08) 0%,transparent 60%);
+  pointer-events:none;
+}
+.contact-inner{
+  max-width:1180px;margin:52px auto 0;
+  display:grid;grid-template-columns:1fr 1.1fr;gap:52px;align-items:start;
+  position:relative;z-index:1;
+}
+.ci-stack{display:flex;flex-direction:column;gap:12px;margin-bottom:20px}
+.ci-link{
+  display:flex;align-items:center;gap:14px;
+  padding:17px 18px;border-radius:14px;
+  background:rgba(255,255,255,.04);
+  border:1px solid rgba(255,255,255,.08);
+  color:#fff;text-decoration:none;transition:all .25s;
+}
+.ci-link:hover{transform:translateX(8px)}
+.cil-v:hover{border-color:rgba(124,58,237,.4);background:rgba(124,58,237,.08)}
+.cil-o:hover{border-color:rgba(249,115,22,.4);background:rgba(249,115,22,.06)}
+.cil-g:hover{border-color:rgba(37,211,102,.4);background:rgba(37,211,102,.06)}
+
+.ci-ico{
+  width:44px;height:44px;border-radius:12px;
+  display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0;
+}
+.ico-v{background:rgba(124,58,237,.2)}
+.ico-o{background:rgba(249,115,22,.2)}
+.ico-g{background:rgba(37,211,102,.15)}
+.ci-lbl{font-size:.7rem;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.05em}
+.ci-val{font-size:.9rem;font-weight:700;margin-top:2px}
+
+.wa-big-btn{
+  display:flex;align-items:center;justify-content:center;gap:10px;
+  background:linear-gradient(135deg,#1db954,var(--wa));
+  color:#fff;padding:18px;border-radius:14px;
+  font-weight:800;font-size:1rem;text-decoration:none;
+  box-shadow:0 8px 32px rgba(37,211,102,.35);
+  transition:all .25s;
+}
+.wa-big-btn:hover{transform:translateY(-3px);box-shadow:0 14px 40px rgba(37,211,102,.5)}
+
+/* Form */
+.cf-box{
+  background:rgba(255,255,255,.04);
+  border:1px solid rgba(255,255,255,.08);
+  border-radius:20px;padding:36px 30px;
+  backdrop-filter:blur(10px);
+}
+.cf-title{
+  font-family:'Bricolage Grotesque',sans-serif;
+  font-size:1.3rem;font-weight:700;margin-bottom:5px;
+}
+.cf-sub{font-size:.83rem;color:var(--muted);margin-bottom:26px}
+.fg{margin-bottom:16px}
+.fg label{display:block;font-size:.73rem;font-weight:700;color:var(--muted);margin-bottom:7px;text-transform:uppercase;letter-spacing:.06em}
+.fg input,.fg textarea{
+  width:100%;
+  background:rgba(255,255,255,.04);
+  border:1.5px solid rgba(255,255,255,.08);
+  border-radius:10px;padding:13px 16px;
+  font-family:'DM Sans',sans-serif;font-size:.9rem;
+  color:#fff;outline:none;resize:none;
+  transition:border-color .2s,box-shadow .2s;
+}
+.fg input:focus,.fg textarea:focus{
+  border-color:var(--violet-l);
+  box-shadow:0 0 0 3px rgba(124,58,237,.15);
+}
+.fg input::placeholder,.fg textarea::placeholder{color:rgba(255,255,255,.25)}
+.cf-btn{
+  width:100%;
+  background:linear-gradient(135deg,var(--violet),var(--pink));
+  border:none;border-radius:12px;padding:15px;
+  font-family:'DM Sans',sans-serif;font-size:.95rem;font-weight:700;
+  color:#fff;cursor:pointer;transition:all .25s;
+  box-shadow:0 6px 26px rgba(124,58,237,.35);
+}
+.cf-btn:hover{transform:translateY(-2px);box-shadow:0 12px 36px rgba(124,58,237,.5)}
+.form-done{display:none;text-align:center;padding:20px;color:#34d399;font-weight:700;font-size:.95rem}
+
+/* ══════════════════════
+   FLOAT WA
+══════════════════════ */
+.float-wa{
+  position:fixed;bottom:26px;right:26px;z-index:900;
+  width:60px;height:60px;border-radius:50%;
+  background:linear-gradient(135deg,#1db954,var(--wa));
+  display:flex;align-items:center;justify-content:center;
+  color:#fff;font-size:1.5rem;
+  box-shadow:0 6px 28px rgba(37,211,102,.5);
+  text-decoration:none;transition:transform .2s;
+  animation:popWa .6s 2s both;
+}
+.float-wa:hover{transform:scale(1.12) rotate(10deg)}
+.fwa-tip{
+  position:absolute;right:70px;
+  background:rgba(20,0,40,.95);
+  border:1px solid rgba(124,58,237,.3);
+  color:#fff;font-size:.75rem;font-weight:600;
+  padding:7px 14px;border-radius:10px;white-space:nowrap;
+  opacity:0;pointer-events:none;transition:opacity .2s;
+  font-family:'DM Sans',sans-serif;
+}
+.float-wa:hover .fwa-tip{opacity:1}
+@keyframes popWa{from{opacity:0;transform:scale(.2)}to{opacity:1;transform:scale(1)}}
+
+/* ══════════════════════
+   FOOTER
+══════════════════════ */
+footer{
+  background:#050010;
+  border-top:1px solid rgba(124,58,237,.15);
+  padding:28px 5%;
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;
+}
+.foot-txt{font-size:.8rem;color:rgba(255,255,255,.35)}
+.foot-txt strong{color:rgba(255,255,255,.6)}
+.foot-links{display:flex;gap:20px}
+.foot-links a{font-size:.8rem;color:rgba(255,255,255,.3);text-decoration:none;transition:.2s}
+.foot-links a:hover{color:var(--violet-l)}
+
+/* ══════════════════════
+   REVEAL
+══════════════════════ */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .65s,transform .65s}
+.reveal.in{opacity:1;transform:none}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}
+.d4{transition-delay:.4s}.d5{transition-delay:.5s}
+
+/* ══════════════════════
+   RESPONSIVE
+══════════════════════ */
+@media(max-width:960px){
+  .hero-inner,.about-inner,.contact-inner{grid-template-columns:1fr}
+  .hero-right{display:none}
+  .nav-links,.nav-btn{display:none}
+  .burger{display:flex}
+}
+@media(max-width:580px){
+  footer{flex-direction:column;text-align:center}
+  .stat-row{grid-template-columns:1fr 1fr}
+  .cf-box{padding:22px 16px}
+  section{padding:70px 5%}
+}
+</style>
+</head>
+<body>
+
+<!-- ══ NAV ══ -->
+<nav id="nav">
+  <div class="nav-inner">
+    <a href="#" class="logo">
+      <div class="logo-mark">S</div>
+      Savarna<em>Tech</em>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#portfolio">Work</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a href="https://wa.me/918604140762" target="_blank" class="nav-btn">💬 WhatsApp Us</a>
+    <button class="burger" id="burger"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mob-menu" id="mobMenu">
+  <button class="mob-close" id="mobClose">✕</button>
+  <a href="#about" onclick="cMob()">About</a>
+  <a href="#services" onclick="cMob()">Services</a>
+  <a href="#why" onclick="cMob()">Why Us</a>
+  <a href="#portfolio" onclick="cMob()">Portfolio</a>
+  <a href="#contact" onclick="cMob()">Contact</a>
+  <a href="https://wa.me/918604140762" target="_blank" class="btn-glow btn-wa-hero">💬 Chat on WhatsApp</a>
+</div>
+
+<!-- ══ HERO ══ -->
+<section id="hero">
+  <div class="hero-mesh"></div>
+  <div class="ring ring-1"></div><div class="ring ring-2"></div><div class="ring ring-3"></div>
+  <div class="orb orb-1"></div><div class="orb orb-2"></div><div class="orb orb-3"></div>
+
+  <div class="hero-inner">
+    <div class="hero-left">
+      <div class="eyebrow"><span class="live-dot"></span>🌍 Accepting Clients Worldwide — 100% Remote</div>
+
+      <h1 class="hero-h1">
+        Affordable<br>
+        <span class="grad-text">Website & Backend</span><br>
+        Development
+      </h1>
+
+      <p class="hero-sub">Empowering local businesses &amp; IT students with a strong digital presence — built fast, priced fairly, delivered with ❤️ from Mumbai.</p>
+
+      <div class="hero-btns">
+        <a href="https://wa.me/918604140762" target="_blank" class="btn-glow btn-wa-hero">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.123.558 4.135 1.535 5.878L.057 23.854a.5.5 0 00.609.61l6.094-1.519A11.94 11.94 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.75a9.71 9.71 0 01-4.97-1.364l-.356-.212-3.692.92.97-3.579-.233-.371A9.75 9.75 0 012.25 12C2.25 6.615 6.615 2.25 12 2.25S21.75 6.615 21.75 12 17.385 21.75 12 21.75z"/></svg>
+          Chat on WhatsApp
+        </a>
+        <a href="tel:8604140762" class="btn-glow btn-call">📞 Call Now</a>
+      </div>
+
+      <div class="trust-strip">
+        <div class="trust-item">⚡ Starting <b>₹1099</b></div>
+        <div class="trust-item">🚀 <b>30hr</b> Delivery</div>
+        <div class="trust-item">🤝 <b>Direct</b> Founder Access</div>
+        <div class="trust-item">🌍 <b>Worldwide</b> Remote</div>
+      </div>
+    </div>
+
+    <div class="hero-right">
+      <div class="hvc"><div class="hvc-icon ic-v">🌐</div><div><div class="hvc-title">Business Websites</div><div class="hvc-sub">Responsive · SEO Ready</div></div><div class="hvc-price pr-v">₹1099+</div></div>
+      <div class="hvc"><div class="hvc-icon ic-p">⚙️</div><div><div class="hvc-title">Spring Boot APIs</div><div class="hvc-sub">REST · MySQL · Secure</div></div><div class="hvc-price pr-p">Custom</div></div>
+      <div class="hvc"><div class="hvc-icon ic-o">📄</div><div><div class="hvc-title">Resume & LinkedIn</div><div class="hvc-sub">ATS Friendly · 24hr</div></div><div class="hvc-price pr-o">₹99</div></div>
+      <div class="hvc"><div class="hvc-icon ic-c">🎓</div><div><div class="hvc-title">Final Year Projects</div><div class="hvc-sub">Java · Docs · Deploy</div></div><div class="hvc-price pr-v">Affordable</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ MARQUEE ══ -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <span class="marquee-item">🌐 Website Development</span><span class="marquee-dot">·</span>
+    <span class="marquee-item">⚙️ Spring Boot Backend</span><span class="marquee-dot">·</span>
+    <span class="marquee-item">🗄️ MySQL Integration</span><span class="marquee-dot">·</span>
+    <span class="marquee-item">📄 Resume Optimization</span><span class="marquee-dot">·</span>
+    <span class="marquee-item">🎓 Final Year Projects</span><span class="marquee-dot">·</span>
+    <span class="marquee-item">🌍 Worldwide Remote</span><span class="marquee-dot">·</span>
+    <span class="marquee-item">⚡ 30hr Fast Delivery</span><span class="marquee-dot">·</span>
+    <span class="marquee-item">💬 WhatsApp Support</span><span class="marquee-dot">·</span>
+    <span class="marquee-item">🌐 Website Development</span><span class="marquee-dot">·</span>
+    <span class="marquee-item">⚙️ Spring Boot Backend</span><span class="marquee-dot">·</span>
+    <span class="marquee-item">🗄️ MySQL Integration</span><span class="marquee-dot">·</span>
+    <span class="marquee-item">📄 Resume Optimization</span><span class="marquee-dot">·</span>
+    <span class="marquee-item">🎓 Final Year Projects</span><span class="marquee-dot">·</span>
+    <span class="marquee-item">🌍 Worldwide Remote</span><span class="marquee-dot">·</span>
+    <span class="marquee-item">⚡ 30hr Fast Delivery</span><span class="marquee-dot">·</span>
+    <span class="marquee-item">💬 WhatsApp Support</span><span class="marquee-dot">·</span>
+  </div>
+</div>
+
+<!-- ══ ABOUT ══ -->
+<section id="about">
+  <div class="about-inner" style="max-width:1180px;margin:0 auto">
+    <div class="reveal">
+      <span class="chip chip-v">About Us</span>
+      <h2 class="sec-title">Built by a Real Developer,<br>For Real Results</h2>
+      <p class="sec-sub">SavarnaTech is founded by <strong>Shashank Pandey</strong>, a BSc IT  student specializing in Java, Spring Boot, MySQL, and REST APIs. We deliver affordable website development and backend solutions for businesses worldwide and career support for IT students.</p>
+      <p class="sec-sub">Working 100% remotely — with direct founder communication, no middlemen, and zero agency overhead. Every client gets Shashank's personal attention.</p>
+      <div class="founder-card">
+        <div class="f-av">SP</div>
+        <div>
+          <div class="f-name">Shashank Pandey</div>
+          <div class="f-role">Founder · BSc IT  · Mumbai, India · 🌍 Worldwide</div>
+        </div>
+      </div>
+    </div>
+    <div class="reveal d2">
+      <div class="skills-wrap">
+        <div class="sk"><span>☕</span>Java</div>
+        <div class="sk"><span>🌿</span>Spring Boot</div>
+        <div class="sk"><span>🗄️</span>MySQL</div>
+        <div class="sk"><span>🔗</span>REST APIs</div>
+        <div class="sk"><span>🌐</span>HTML / CSS</div>
+        <div class="sk"><span>📱</span>Responsive UI</div>
+        <div class="sk"><span>🔍</span>SEO Basics</div>
+        <div class="sk"><span>🚀</span>Deployment</div>
+      </div>
+      <div class="stat-row">
+        <div class="stat-box"><span class="sn">₹1099</span><span class="sl">Starting</span></div>
+        <div class="stat-box"><span class="sn">30hr</span><span class="sl">Delivery</span></div>
+        <div class="stat-box"><span class="sn">100%</span><span class="sl">Remote</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ SERVICES ══ -->
+<section id="services">
+  <div class="sec-center reveal">
+    <span class="chip chip-p">Services</span>
+    <h2 class="sec-title">What We Build For You</h2>
+    <p class="sec-sub">Practical, affordable solutions delivered remotely to businesses and IT students anywhere in the world.</p>
+  </div>
+  <div class="svc-grid">
+    <div class="svc-card svc-1 reveal">
+      <div class="svc-price sp-v">From ₹1099</div>
+      <div class="svc-icon si-v">🌐</div>
+      <div class="svc-title">Business Website Development</div>
+      <ul class="svc-list">
+        <li>Mobile responsive design</li>
+        <li>SEO friendly structure</li>
+        <li>Free hosting guidance</li>
+        <li>WhatsApp & contact integration</li>
+        <li>Fast turnaround delivery</li>
+      </ul>
+      <a href="https://wa.me/918604140762?text=Hi%20Shashank!%20I%20need%20a%20Business%20Website.%20Please%20share%20a%20quote." target="_blank" class="svc-btn">💬 Get Quote on WhatsApp</a>
+    </div>
+    <div class="svc-card svc-2 reveal d1">
+      <div class="svc-price sp-c">Custom Pricing</div>
+      <div class="svc-icon si-c">⚙️</div>
+      <div class="svc-title">Java Spring Boot Backend</div>
+      <ul class="svc-list">
+        <li>REST API development</li>
+        <li>MySQL database integration</li>
+        <li>Secure authentication</li>
+        <li>Clean architecture</li>
+        <li>Full documentation</li>
+      </ul>
+      <a href="https://wa.me/918604140762?text=Hi%20Shashank!%20I%20need%20Java%20Spring%20Boot%20Backend%20Development." target="_blank" class="svc-btn">💬 Get Quote on WhatsApp</a>
+    </div>
+    <div class="svc-card svc-3 reveal d2">
+      <div class="svc-price sp-p">₹499</div>
+      <div class="svc-icon si-o">📄</div>
+      <div class="svc-title">Resume & LinkedIn Optimization</div>
+      <ul class="svc-list">
+        <li>ATS friendly resume</li>
+        <li>LinkedIn profile optimization</li>
+        <li>Interview guidance</li>
+        <li>Career tips for freshers</li>
+        <li>24hr delivery</li>
+      </ul>
+      <a href="https://wa.me/918604140762?text=Hi%20Shashank!%20I%20need%20Resume%20%26%20LinkedIn%20Optimization." target="_blank" class="svc-btn">💬 Get Quote on WhatsApp</a>
+    </div>
+    <div class="svc-card svc-4 reveal d3">
+      <div class="svc-price sp-g">Affordable</div>
+      <div class="svc-icon si-g">🎓</div>
+      <div class="svc-title">Final Year IT Project Support</div>
+      <ul class="svc-list">
+        <li>Java + MySQL projects</li>
+        <li>Complete documentation</li>
+        <li>Deployment guidance</li>
+        <li>Presentation support</li>
+        <li>Viva preparation tips</li>
+      </ul>
+      <a href="https://wa.me/918604140762?text=Hi%20Shashank!%20I%20need%20Final%20Year%20IT%20Project%20Support." target="_blank" class="svc-btn">💬 Get Quote on WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<!-- ══ WHY US ══ -->
+<section id="why">
+  <div class="sec-center reveal" style="max-width:600px;margin:0 auto 0">
+    <span class="chip chip-c">Why SavarnaTech</span>
+    <h2 class="sec-title">Why Choose Us?</h2>
+    <p class="sec-sub" style="color:var(--muted)">Skill + affordability + personal attention — that's the SavarnaTech promise.</p>
+  </div>
+  <div class="why-grid">
+    <div class="why-card wc-1 reveal"><span class="why-icon">💸</span><div class="why-title">Affordable Pricing</div><div class="why-desc">No bloated agency fees. Real value at student-friendly prices.</div></div>
+    <div class="why-card wc-2 reveal d1"><span class="why-icon">⚡</span><div class="why-title">Quick Delivery</div><div class="why-desc">Most projects delivered within 48 hours of confirmation.</div></div>
+    <div class="why-card wc-3 reveal d2"><span class="why-icon">🤝</span><div class="why-title">Direct Founder Talk</div><div class="why-desc">Chat directly with Shashank on WhatsApp — zero middlemen.</div></div>
+    <div class="why-card wc-4 reveal d3"><span class="why-icon">🎓</span><div class="why-title">Student Support</div><div class="why-desc">Special pricing and career guidance for IT students & freshers.</div></div>
+    <div class="why-card wc-5 reveal d4"><span class="why-icon">📱</span><div class="why-title">Modern Design</div><div class="why-desc">Pixel-perfect, responsive designs that work on every device.</div></div>
+    <div class="why-card wc-6 reveal d5"><span class="why-icon">🔧</span><div class="why-title">Ongoing Support</div><div class="why-desc">We stay with you post-launch. Always available on WhatsApp.</div></div>
+  </div>
+</section>
+
+<!-- ══ PORTFOLIO ══ -->
+<section id="portfolio">
+  <div class="sec-center reveal" style="max-width:600px;margin:0 auto 52px">
+    <span class="chip chip-o">Portfolio</span>
+    <h2 class="sec-title">Sample Projects</h2>
+    <p class="sec-sub">A glimpse of the websites we build for local businesses and entrepreneurs.</p>
+  </div>
+  <div class="port-grid">
+    <div class="port-card reveal">
+      <div class="port-thumb pt-1">🔌<span class="port-badge">Demo</span></div>
+      <div class="port-body">
+        <div class="port-name">Electrician Service Website</div>
+        <div class="port-desc">Clean, conversion-focused site with service listings, WhatsApp CTA, and booking form.</div>
+        <div class="port-tags">
+          <span class="port-tag ptg-v">HTML</span><span class="port-tag ptg-v">CSS</span><span class="port-tag ptg-v">WhatsApp CTA</span>
+        </div>
+      </div>
+    </div>
+    <div class="port-card reveal d2">
+      <div class="port-thumb pt-2">📚<span class="port-badge">Demo</span></div>
+      <div class="port-body">
+        <div class="port-name">Coaching Institute Website</div>
+        <div class="port-desc">Modern landing page with course listings, faculty intro, and student inquiry form.</div>
+        <div class="port-tags">
+          <span class="port-tag ptg-c">HTML</span><span class="port-tag ptg-c">CSS</span><span class="port-tag ptg-c">Contact Form</span>
+        </div>
+      </div>
+    </div>
+    <div class="port-card reveal d4">
+      <div class="port-thumb pt-3">💪<span class="port-badge">Demo</span></div>
+      <div class="port-body">
+        <div class="port-name">Gym & Fitness Website</div>
+        <div class="port-desc">Bold energetic site with membership plans, trainer profiles, and lead capture.</div>
+        <div class="port-tags">
+          <span class="port-tag ptg-o">HTML</span><span class="port-tag ptg-o">CSS</span><span class="port-tag ptg-o">JS</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ CONTACT ══ -->
+<section id="contact">
+  <div class="sec-center reveal" style="max-width:600px;margin:0 auto 0;position:relative;z-index:1">
+    <span class="chip chip-g">Contact</span>
+    <h2 class="sec-title">Let's Build Something Amazing</h2>
+    <p class="sec-sub">Pune-based, serving clients worldwide. We respond fast — no matter your timezone.</p>
+  </div>
+  <div class="contact-inner">
+    <div class="reveal">
+      <div class="ci-stack">
+        <a href="tel:8604140762" class="ci-link cil-v">
+          <div class="ci-ico ico-v">📞</div>
+          <div><div class="ci-lbl">Phone / Call</div><div class="ci-val">+91 8604140762</div></div>
+        </a>
+        <a href="mailto:pandeyshashank6794@gmail.com" class="ci-link cil-o">
+          <div class="ci-ico ico-o">✉️</div>
+          <div><div class="ci-lbl">Email</div><div class="ci-val">pandeyshashank6794@gmail.com</div></div>
+        </a>
+        <a href="https://wa.me/918604140762" target="_blank" class="ci-link cil-g">
+          <div class="ci-ico ico-g">💬</div>
+          <div><div class="ci-lbl">WhatsApp</div><div class="ci-val">+91 8604140762</div></div>
+        </a>
+      </div>
+      <a href="https://wa.me/918604140762?text=Hi%20Shashank!%20I%20found%20SavarnaTech%20and%20want%20to%20discuss%20a%20project." target="_blank" class="wa-big-btn">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.123.558 4.135 1.535 5.878L.057 23.854a.5.5 0 00.609.61l6.094-1.519A11.94 11.94 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.75a9.71 9.71 0 01-4.97-1.364l-.356-.212-3.692.92.97-3.579-.233-.371A9.75 9.75 0 012.25 12C2.25 6.615 6.615 2.25 12 2.25S21.75 6.615 21.75 12 17.385 21.75 12 21.75z"/></svg>
+        Message on WhatsApp
+      </a>
+    </div>
+    <div class="cf-box reveal d2">
+      <div class="cf-title">Send a Message</div>
+      <div class="cf-sub">We'll reply on WhatsApp within a few hours ⚡</div>
+      <div id="cfBody">
+        <div class="fg"><label>Your Name</label><input type="text" id="cfN" placeholder="Rahul Sharma"></div>
+        <div class="fg"><label>Phone Number</label><input type="tel" id="cfP" placeholder="+91 98765 43210"></div>
+        <div class="fg"><label>Your Message</label><textarea id="cfM" rows="4" placeholder="Hi, I need a website for my business..."></textarea></div>
+        <button class="cf-btn" onclick="goWa()">Send via WhatsApp →</button>
+      </div>
+      <div class="form-done" id="formDone">✅ Opening WhatsApp with your message...</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FLOAT WA ══ -->
+<a href="https://wa.me/918604140762" target="_blank" class="float-wa" aria-label="WhatsApp">
+  <span class="fwa-tip">Chat with us! 💬</span>
+  <svg width="26" height="26" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.123.558 4.135 1.535 5.878L.057 23.854a.5.5 0 00.609.61l6.094-1.519A11.94 11.94 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.75a9.71 9.71 0 01-4.97-1.364l-.356-.212-3.692.92.97-3.579-.233-.371A9.75 9.75 0 012.25 12C2.25 6.615 6.615 2.25 12 2.25S21.75 6.615 21.75 12 17.385 21.75 12 21.75z"/></svg>
+</a>
+
+<!-- ══ FOOTER ══ -->
+<footer>
+  <div class="foot-txt">© 2026 <strong>SavarnaTech</strong> | Founded by <strong>Shashank Pandey</strong> | All Rights Reserved</div>
+  <div class="foot-links">
+    <a href="#hero">Home</a>
+    <a href="#services">Services</a>
+    <a href="#contact">Contact</a>
+    <a href="https://wa.me/918604140762" target="_blank">WhatsApp</a>
+  </div>
+</footer>
+
+<script>
+// Nav scroll
+window.addEventListener('scroll',()=>document.getElementById('nav').classList.toggle('scrolled',scrollY>40))
+
+// Mobile nav
+document.getElementById('burger').onclick=()=>document.getElementById('mobMenu').classList.add('open')
+document.getElementById('mobClose').onclick=cMob
+function cMob(){document.getElementById('mobMenu').classList.remove('open')}
+
+// Smooth scroll
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click',e=>{
+    const t=document.querySelector(a.getAttribute('href'))
+    if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth',block:'start'})}
+  })
+})
+
+// Scroll reveal
+const ro=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.1})
+document.querySelectorAll('.reveal').forEach(el=>ro.observe(el))
+
+// Form → WhatsApp
+function goWa(){
+  const n=document.getElementById('cfN').value.trim()
+  const p=document.getElementById('cfP').value.trim()
+  const m=document.getElementById('cfM').value.trim()
+  if(!n||!p){alert('Please fill your name and phone number.');return}
+  const txt=`Hi Shashank! I'm interested in SavarnaTech.\n\n*Name:* ${n}\n*Phone:* ${p}\n*Message:* ${m||'I want to discuss a project.'}`
+  document.getElementById('formDone').style.display='block'
+  document.getElementById('cfBody').style.opacity='.3'
+  document.getElementById('cfBody').style.pointerEvents='none'
+  setTimeout(()=>window.open(`https://wa.me/918604140762?text=${encodeURIComponent(txt)}`,'_blank'),700)
+}
+</script>
+</body>
+</html>
